@@ -1,0 +1,50 @@
+2026-05-10 18:30:58,582 - INFO - Project started
+2026-05-10 18:30:58,585 - INFO - Starting data scraping
+2026-05-10 18:31:00,899 - INFO - Collected 30 leads
+2026-05-10 18:31:00,906 - INFO - Cleaning data
+2026-05-10 18:31:00,915 - ERROR - Project failed
+Traceback (most recent call last):
+  File "e:\projects\leadgen-automation\main.py", line 78, in main
+    success = run_project(
+        export_excel_flag=export_excel_flag,
+        export_google_flag=export_google_flag
+    )
+  File "e:\projects\leadgen-automation\main.py", line 24, in run_project
+    cleaned_df = clean_data(df)
+  File "e:\projects\leadgen-automation\scripts\cleaner.py", line 10, in clean_data
+    df = df.applymap(lambda x: x.strip() if isinstance(x, str) else x)
+         ^^^^^^^^^^^
+  File "e:\projects\leadgen-automation\.venv\Lib\site-packages\pandas\core\generic.py", line 6206, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'applymap'
+2026-05-10 18:31:42,289 - INFO - Project started
+2026-05-10 18:31:42,290 - INFO - Starting data scraping
+2026-05-10 18:31:43,140 - INFO - Collected 30 leads
+2026-05-10 18:31:43,142 - INFO - Cleaning data
+2026-05-10 18:31:43,147 - INFO - Data cleaning completed
+2026-05-10 18:31:43,530 - INFO - Excel exported to E:\projects\leadgen-automation\data\cleaned_leads.xlsx
+2026-05-10 18:31:43,531 - ERROR - Google Sheets Export Error
+Traceback (most recent call last):
+  File "e:\projects\leadgen-automation\scripts\google_sheets.py", line 30, in export_google_sheets
+    creds = ServiceAccountCredentials.from_json_keyfile_name(
+        str(credentials_path),
+        scope
+    )
+  File "e:\projects\leadgen-automation\.venv\Lib\site-packages\oauth2client\service_account.py", line 220, in from_json_keyfile_name
+    client_credentials = json.load(file_obj)
+  File "C:\Users\CHAITANYA SRI\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "C:\Users\CHAITANYA SRI\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\CHAITANYA SRI\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\CHAITANYA SRI\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-05-10 18:31:43,537 - INFO - Project completed successfully
